@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Imersão Eu Vencedor — desperte os recursos internos que sustentam uma vida próspera, consciente e protagonista." />
+  <title>Imersão Eu Vencedor — Desperte sua versão vencedora</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============== TOKENS ============== */
+    :root {
+      --navy-950: #020B14;
+      --navy-900: #061727;
+      --navy-850: #071B2D;
+      --navy-700: #0A2740;
+      --gold-700: #A57F2C;
+      --gold-500: #D8A94B;
+      --gold-400: #E6C06A;
+      --gold-200: #F4D69A;
+      --ivory:    #F8F5EE;
+      --text-muted: #B7C4D2;
+      --text-soft:  #8A9AAB;
+
+      --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', 'Montserrat', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+
+      --shadow-card: 0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(216,169,75,0.18) inset;
+      --shadow-gold: 0 18px 50px rgba(216,169,75,0.22), 0 0 0 1px rgba(216,169,75,0.5);
+      --shadow-glow-img: 0 0 0 1px rgba(216,169,75,0.55), 0 30px 90px rgba(216,169,75,0.16), 0 0 140px rgba(10,39,64,0.65);
+
+      --gradient-gold: linear-gradient(135deg, #F4D69A 0%, #E6C06A 35%, #D8A94B 65%, #A57F2C 100%);
+      --gradient-divider: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+      --gradient-bg-deep: radial-gradient(1200px 600px at 80% -10%, rgba(10,39,64,0.85), transparent 60%),
+                          radial-gradient(900px 500px at 0% 100%, rgba(216,169,75,0.06), transparent 60%),
+                          linear-gradient(180deg, #020B14 0%, #061727 100%);
+    }
+
+    /* ============== RESET ============== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--navy-950);
+      color: var(--ivory);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.005em;
+      margin: 0 0 0.6em;
+    }
+    p { margin: 0 0 1em; }
+
+    .container {
+      width: min(1200px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ============== UTIL ============== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px; height: 1px;
+      background: var(--gold-500);
+      display: inline-block;
+    }
+
+    .gold-text {
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: var(--gradient-divider);
+      opacity: 0.55;
+      margin: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1rem 1.7rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: var(--gradient-gold);
+      color: var(--navy-900);
+      box-shadow: 0 14px 40px rgba(216,169,75,0.32), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 22px 60px rgba(216,169,75,0.42), inset 0 1px 0 rgba(255,255,255,0.4); }
+    .btn-ghost {
+      color: var(--ivory);
+      border: 1px solid rgba(216,169,75,0.45);
+      background: rgba(216,169,75,0.04);
+    }
+    .btn-ghost:hover { border-color: var(--gold-400); background: rgba(216,169,75,0.10); }
+    .btn:focus-visible { outline: 2px solid var(--gold-400); outline-offset: 4px; }
+
+    .section { padding: clamp(72px, 10vw, 140px) 0; position: relative; }
+
+    /* Fade-in on scroll */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ============== NAV ============== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(2, 11, 20, 0.55);
+      border-bottom: 1px solid rgba(216,169,75,0.12);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: var(--gold-400); }
+    .nav-cta { display: none; }
+    @media (min-width: 768px) { .nav-cta { display: inline-flex; padding: 0.7rem 1.2rem; font-size: 0.85rem; } }
+
+    /* ============== HERO ============== */
+    .hero {
+      background: var(--gradient-bg-deep);
+      padding: clamp(120px, 16vw, 180px) 0 clamp(80px, 10vw, 130px);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(600px 380px at 18% 28%, rgba(216,169,75,0.10), transparent 60%),
+        radial-gradient(500px 400px at 88% 70%, rgba(10,39,64,0.65), transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(48px, 7vw, 80px);
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      font-weight: 500;
+      margin-top: 1.2rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-200);
+      font-weight: 500;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin-top: 1.2rem;
+    }
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 0.9rem;
+      margin-top: 2.2rem;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 1.6rem;
+      margin-top: 2.4rem; padding-top: 1.6rem;
+      border-top: 1px solid rgba(216,169,75,0.18);
+    }
+    .hero-meta div { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--text-soft); letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero-meta strong { color: var(--gold-400); font-weight: 600; letter-spacing: 0.06em; }
+
+    .hero-image-wrap {
+      position: relative;
+      justify-self: center;
+      max-width: 460px;
+      width: 100%;
+    }
+    .hero-image-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(216,169,75,0.55), rgba(216,169,75,0.05) 45%, rgba(216,169,75,0.35));
+      box-shadow: var(--shadow-glow-img);
+    }
+    .hero-image-frame::before {
+      content: "";
+      position: absolute; inset: -30px;
+      background: radial-gradient(closest-side, rgba(216,169,75,0.18), transparent 70%);
+      filter: blur(20px);
+      z-index: -1;
+    }
+    .hero-image-frame img {
+      border-radius: calc(var(--radius-lg) - 6px);
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-image-tag {
+      position: absolute;
+      bottom: -18px; left: 50%; transform: translateX(-50%);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #061727, #020B14);
+      border: 1px solid rgba(216,169,75,0.45);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-200);
+      white-space: nowrap;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+    }
+
+    /* ============== BELIEF BREAK ============== */
+    .belief {
+      background: var(--navy-900);
+      text-align: center;
+    }
+    .belief-inner {
+      max-width: 880px;
+      margin-inline: auto;
+      padding: clamp(24px, 4vw, 40px);
+    }
+    .belief blockquote {
+      margin: 1.8rem 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+      line-height: 1.3;
+      color: var(--ivory);
+    }
+    .belief blockquote span { color: var(--gold-400); font-style: normal; }
+    .belief .divider { max-width: 280px; margin: 0 auto; }
+
+    /* ============== CONFLITO ============== */
+    .conflito { background: var(--navy-950); }
+    .conflito-head { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
+    .conflito-head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-top: 1rem; }
+    .conflito-head p { color: var(--text-muted); }
+
+    .conflito-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 880px) {
+      .conflito-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(7,27,45,0.95), rgba(6,23,39,0.95));
+      border: 1px solid rgba(216,169,75,0.22);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 3vw, 36px);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .card-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 1.2rem;
+    }
+    .check-list { list-style: none; padding: 0; margin: 0; }
+    .check-list li {
+      display: flex; gap: 0.9rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed rgba(216,169,75,0.12);
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+    .check-list li:last-child { border-bottom: none; }
+    .check-list li svg { flex-shrink: 0; margin-top: 4px; }
+
+    .conflito-final {
+      margin-top: 3rem;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+      color: var(--gold-200);
+    }
+
+    /* ============== NOVA PERSPECTIVA ============== */
+    .perspectiva {
+      background: linear-gradient(180deg, var(--navy-850), var(--navy-900));
+      text-align: center;
+    }
+    .perspectiva .container { max-width: 920px; }
+    .perspectiva .eyebrow { justify-content: center; }
+    .perspectiva h2 {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-weight: 500;
+      margin-top: 1.2rem;
+    }
+    .perspectiva-quote {
+      position: relative;
+      padding: 2.4rem 1.4rem 0;
+      margin-top: 2rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      color: var(--ivory);
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .perspectiva-quote::before {
+      content: "“";
+      position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-serif);
+      color: var(--gold-500);
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    /* ============== IMERSÃO ============== */
+    .imersao {
+      background:
+        radial-gradient(800px 400px at 20% 20%, rgba(216,169,75,0.08), transparent 60%),
+        linear-gradient(135deg, var(--navy-700) 0%, var(--navy-950) 70%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .imersao::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(900px 500px at 80% 110%, rgba(10,39,64,0.7), transparent 60%);
+      pointer-events: none;
+    }
+    .imersao-pill {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(216,169,75,0.5);
+      background: rgba(216,169,75,0.08);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-200);
+      margin-bottom: 1.4rem;
+    }
+    .imersao-pill::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-400);
+      box-shadow: 0 0 12px var(--gold-400);
+    }
+    .imersao h2 {
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .imersao h2 .gold-text { font-style: italic; font-weight: 500; }
+    .imersao p {
+      max-width: 720px; margin: 1.4rem auto 2rem;
+      color: var(--text-muted);
+      font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+    }
+    .imersao-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
+
+    /* ============== RECURSOS ============== */
+    .recursos { background: var(--navy-950); }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 3.5rem; }
+    .section-head h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin-top: 1rem; font-weight: 500; }
+    .section-head p { color: var(--text-muted); }
+
+    .recursos-grid {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: repeat(1, 1fr);
+    }
+    @media (min-width: 640px) { .recursos-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .recursos-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .recurso {
+      background: linear-gradient(180deg, rgba(7,27,45,0.9), rgba(2,11,20,0.95));
+      border: 1px solid rgba(216,169,75,0.18);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1.5rem;
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .recurso::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--gradient-divider);
+      opacity: 0.5;
+    }
+    .recurso:hover {
+      transform: translateY(-4px);
+      border-color: rgba(216,169,75,0.55);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.5), 0 0 30px rgba(216,169,75,0.08);
+    }
+    .recurso-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(216,169,75,0.18), rgba(216,169,75,0.04));
+      border: 1px solid rgba(216,169,75,0.35);
+      color: var(--gold-400);
+      margin-bottom: 1.2rem;
+    }
+    .recurso h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .recurso p { color: var(--text-soft); font-size: 0.95rem; margin: 0; }
+
+    /* ============== TREINADORES ============== */
+    .treinadores {
+      background: linear-gradient(180deg, var(--navy-900), var(--navy-950));
+    }
+    .treinadores-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 880px) {
+      .treinadores-grid { grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+    }
+    .trainer-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      padding: 1.8rem;
+      background: linear-gradient(180deg, rgba(7,27,45,0.95), rgba(6,23,39,0.95));
+      border: 1px solid rgba(216,169,75,0.25);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 520px) {
+      .trainer-card { grid-template-columns: 200px 1fr; align-items: center; }
+    }
+    .trainer-photo {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 6px;
+      background: linear-gradient(160deg, rgba(216,169,75,0.55), rgba(216,169,75,0.08) 50%, rgba(216,169,75,0.4));
+      box-shadow: 0 0 0 1px rgba(216,169,75,0.35), 0 16px 40px rgba(0,0,0,0.45), 0 0 60px rgba(216,169,75,0.08);
+    }
+    .trainer-photo img {
+      border-radius: calc(var(--radius-md) - 4px);
+      width: 100%; height: auto;
+      display: block;
+    }
+    .trainer-info h3 {
+      font-size: 1.7rem; margin-bottom: 0.3rem;
+    }
+    .trainer-role {
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 1rem;
+    }
+    .trainer-info p { color: var(--text-muted); font-size: 0.97rem; margin: 0; }
+
+    /* ============== BÔNUS ============== */
+    .bonus { background: var(--navy-950); }
+    .bonus-list {
+      display: flex; flex-direction: column; gap: 1.1rem;
+      max-width: 920px; margin-inline: auto;
+    }
+    .bonus-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.2rem;
+      align-items: center;
+      padding: 1.4rem 1.6rem;
+      background: linear-gradient(90deg, rgba(7,27,45,0.95), rgba(6,23,39,0.95));
+      border: 1px solid rgba(216,169,75,0.2);
+      border-radius: var(--radius-md);
+      transition: border-color .3s ease, transform .3s ease;
+    }
+    .bonus-item:hover { border-color: rgba(216,169,75,0.55); transform: translateX(4px); }
+    .bonus-num {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      color: var(--navy-900);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 20px rgba(216,169,75,0.3);
+    }
+    .bonus-body h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .bonus-body p { color: var(--text-soft); font-size: 0.92rem; margin: 0; }
+    .bonus-pill {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(216,169,75,0.12);
+      border: 1px solid rgba(216,169,75,0.4);
+      color: var(--gold-200);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .bonus-item { grid-template-columns: auto 1fr; }
+      .bonus-pill { grid-column: 1 / -1; justify-self: start; }
+    }
+
+    /* ============== INVESTIMENTO ============== */
+    .investimento {
+      background:
+        radial-gradient(700px 350px at 50% 0%, rgba(216,169,75,0.10), transparent 60%),
+        linear-gradient(180deg, var(--navy-900), var(--navy-950));
+    }
+    .invest-card {
+      max-width: 720px; margin-inline: auto;
+      padding: clamp(32px, 5vw, 60px);
+      background:
+        radial-gradient(400px 200px at 50% 0%, rgba(216,169,75,0.15), transparent 70%),
+        linear-gradient(180deg, var(--navy-850), var(--navy-950));
+      border: 1px solid rgba(216,169,75,0.5);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(216,169,75,0.12);
+      position: relative;
+    }
+    .invest-card::before, .invest-card::after {
+      content: "";
+      position: absolute; height: 1px;
+      left: 20%; right: 20%;
+      background: var(--gradient-divider);
+    }
+    .invest-card::before { top: 0; }
+    .invest-card::after { bottom: 0; }
+    .invest-card h2 {
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+    .invest-card .price {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 3.6rem);
+      font-weight: 600;
+      color: var(--gold-200);
+      margin: 1.6rem 0 0.4rem;
+      line-height: 1;
+    }
+    .invest-card .price small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 0.6rem;
+      font-weight: 400;
+    }
+    .invest-card .price-line {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .invest-card .price-line strong { color: var(--ivory); }
+    .invest-card .btn-primary { padding: 1.2rem 2.4rem; font-size: 1.02rem; }
+    .invest-final {
+      margin-top: 2.2rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      color: var(--gold-200);
+    }
+
+    /* ============== FOOTER ============== */
+    .footer {
+      padding: 2.8rem 0;
+      border-top: 1px solid rgba(216,169,75,0.15);
+      background: var(--navy-950);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    .footer .brand { display: block; margin-bottom: 0.6rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ============== NAV ============== -->
+  <nav class="nav" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Eu <span>Vencedor</span></a>
+      <a href="#investimento" class="btn btn-primary nav-cta">Garantir minha vaga</a>
+    </div>
+  </nav>
+
+  <!-- ============== 1. HERO ============== -->
+  <header id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Imersão Presencial · Edição Exclusiva</span>
+        <h1>
+          Desperte os recursos internos que podem desbloquear sua
+          <em>prosperidade</em>, sua <em>performance</em> e sua <em>liderança pessoal</em>.
+        </h1>
+        <p class="hero-sub">
+          Uma experiência presencial criada para reconectar você com a força que já existe dentro de você — e transformá-la em decisões, presença e resultados reais.
+        </p>
+        <div class="hero-cta">
+          <a href="#investimento" class="btn btn-primary">Quero participar da imersão</a>
+          <a href="#imersao" class="btn btn-ghost">Conhecer a experiência</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>Presencial</strong></div>
+          <div><strong>Vagas limitadas</strong></div>
+          <div><strong>Alta performance</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap reveal">
+        <div class="hero-image-frame">
+          <img src="./fabian1.png" alt="Fabian, condutor da Imersão Eu Vencedor, em postura de presença e autoridade." />
+        </div>
+        <span class="hero-image-tag">Conduzido por Fabian</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== 2. QUEBRA DE CRENÇA ============== -->
+  <section class="section belief">
+    <div class="container belief-inner reveal">
+      <div class="divider" aria-hidden="true"></div>
+      <blockquote>
+        Você não precisa começar do zero. <br />
+        <span>Precisa parar de operar no automático.</span>
+      </blockquote>
+      <div class="divider" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============== 3. O CONFLITO ============== -->
+  <section class="section conflito">
+    <div class="container">
+      <div class="conflito-head reveal">
+        <span class="eyebrow">O conflito</span>
+        <h2>Muita gente busca <em class="gold-text">fora</em> aquilo que ainda não aprendeu a acessar <em class="gold-text">dentro</em>.</h2>
+        <p>Quanto mais você procura no externo, mais distante fica do recurso que já é seu.</p>
+      </div>
+
+      <div class="conflito-grid">
+        <div class="card reveal">
+          <div class="card-label">O caminho de fora</div>
+          <h3>O que a maioria continua buscando</h3>
+          <ul class="check-list" aria-label="Buscas externas">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8A94B" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              Mais técnicas, métodos e ferramentas.
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8A94B" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              Mais fórmulas e roteiros prontos.
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8A94B" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              Mais validação dos outros para se sentir suficiente.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-label">O preço silencioso</div>
+          <h3>Mas continua…</h3>
+          <ul class="check-list" aria-label="Consequências">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8A94B" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+              Desconectada da própria força.
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8A94B" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+              Vivendo no automático, longe da decisão consciente.
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8A94B" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+              Coletando estratégias, mas perdendo presença.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="conflito-final reveal">A sua próxima virada está em um lugar que você ainda não acessou.</p>
+    </div>
+  </section>
+
+  <!-- ============== 4. NOVA PERSPECTIVA ============== -->
+  <section class="section perspectiva">
+    <div class="container reveal">
+      <span class="eyebrow">A nova perspectiva</span>
+      <h2>Quando você acessa seus recursos internos, <em class="gold-text">tudo se reorganiza</em>.</h2>
+      <p class="perspectiva-quote">
+        Suas decisões mudam. Sua energia muda. Sua presença muda. E o ambiente ao seu redor passa a responder a uma versão sua que finalmente está alinhada.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== 5. A IMERSÃO ============== -->
+  <section id="imersao" class="section imersao">
+    <div class="container reveal" style="position: relative; z-index: 1;">
+      <span class="imersao-pill">Vagas Limitadas</span>
+      <h2>A Imersão <span class="gold-text">Eu Vencedor</span></h2>
+      <p>
+        Uma experiência presencial criada para ativar os recursos que sustentam uma vida mais próspera, consciente e protagonista. Três dias para sair do piloto automático e voltar a operar a partir da sua versão mais inteira.
+      </p>
+      <div class="imersao-ctas">
+        <a href="#investimento" class="btn btn-primary">Reservar minha vaga</a>
+        <a href="#recursos" class="btn btn-ghost">Ver o que será trabalhado</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 6. RECURSOS ============== -->
+  <section id="recursos" class="section recursos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Recursos trabalhados</span>
+        <h2>Sete pilares para acessar a sua versão vencedora</h2>
+        <p>Cada recurso é ativado por meio de práticas, dinâmicas e processos conduzidos durante a imersão.</p>
+      </div>
+
+      <div class="recursos-grid">
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.8 6.5 19.5l1-6.2L3 8.9 9 8z"/></svg>
+          </div>
+          <h3>Protagonismo</h3>
+          <p>Assumir o leme da própria história e parar de delegar a sua direção a circunstâncias e expectativas.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Clareza</h3>
+          <p>Enxergar com nitidez quem você é, o que quer e o caminho que sustenta a sua próxima fase.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4.5-6 13.5-6 18 0-4.5 6-13.5 6-18 0z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Presença</h3>
+          <p>Estar inteiro onde você está. Ocupar espaço com inteireza, sem se anular nem se inflar.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+          </div>
+          <h3>Alinhamento</h3>
+          <p>Reconciliar desejo, decisão e ação para que tudo o que você faz reforce o que você é.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9h14M5 15h14"/></svg>
+          </div>
+          <h3>Prosperidade</h3>
+          <p>Construir uma relação saudável com abundância, valor e merecimento — em todas as áreas da vida.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+          </div>
+          <h3>Ressignificação</h3>
+          <p>Reescrever histórias e crenças que ainda decidem por você sem que você perceba.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          </div>
+          <h3>Ação consciente</h3>
+          <p>Mover-se com intenção e direção. Cada passo carrega um porquê e constrói o próximo nível.</p>
+        </article>
+
+        <article class="recurso reveal">
+          <div class="recurso-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+          </div>
+          <h3>Liderança pessoal</h3>
+          <p>O fio que conecta todos os recursos: a capacidade de liderar a si antes de liderar qualquer outra coisa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 7. TREINADORES ============== -->
+  <section class="section treinadores">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Quem conduz</span>
+        <h2>Uma condução com presença, método e propósito</h2>
+        <p>Mais de duas décadas de experiência aplicadas a quem decide acessar uma nova fase.</p>
+      </div>
+
+      <div class="treinadores-grid">
+        <article class="trainer-card reveal">
+          <div class="trainer-photo">
+            <img src="./fabian2.png" alt="Fabian, mentor e condutor da Imersão Eu Vencedor." />
+          </div>
+          <div class="trainer-info">
+            <h3>Fabian</h3>
+            <div class="trainer-role">Mentor & Condutor</div>
+            <p>Conduz processos de transformação que unem clareza estratégica e profundidade interna. Sua escuta apurada e a precisão das suas intervenções tornam o desconforto necessário em virada concreta.</p>
+          </div>
+        </article>
+
+        <article class="trainer-card reveal">
+          <div class="trainer-photo">
+            <img src="./tatiane1.png" alt="Tatiane, mentora e co-condutora da Imersão Eu Vencedor." />
+          </div>
+          <div class="trainer-info">
+            <h3>Tatiane</h3>
+            <div class="trainer-role">Mentora & Co-condutora</div>
+            <p>Traz o equilíbrio entre sensibilidade e firmeza. Sustenta o ambiente da imersão para que cada participante encontre, com segurança, a coragem de acessar a próxima versão de si.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 8. BÔNUS ============== -->
+  <section class="section bonus">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Bônus & Trilhas</span>
+        <h2>Tudo o que vai sustentar a virada além do evento</h2>
+        <p>Conteúdos extras que estendem a experiência e ancoram os recursos no seu dia a dia.</p>
+      </div>
+
+      <div class="bonus-list">
+        <div class="bonus-item reveal">
+          <div class="bonus-num">1</div>
+          <div class="bonus-body">
+            <h3>Trilha Pré-imersão</h3>
+            <p>Materiais guiados para você chegar pronto — preparado mental, emocional e energeticamente para a experiência.</p>
+          </div>
+          <span class="bonus-pill">Bônus exclusivo</span>
+        </div>
+
+        <div class="bonus-item reveal">
+          <div class="bonus-num">2</div>
+          <div class="bonus-body">
+            <h3>Caderno de campo Eu Vencedor</h3>
+            <p>Um material físico premium para registrar insights, decisões e compromissos durante a imersão.</p>
+          </div>
+          <span class="bonus-pill">Material físico</span>
+        </div>
+
+        <div class="bonus-item reveal">
+          <div class="bonus-num">3</div>
+          <div class="bonus-body">
+            <h3>Trilha Pós-imersão (60 dias)</h3>
+            <p>Encontros guiados e práticas curtas para integrar o que foi vivido e transformar em rotina sustentável.</p>
+          </div>
+          <span class="bonus-pill">60 dias de jornada</span>
+        </div>
+
+        <div class="bonus-item reveal">
+          <div class="bonus-num">4</div>
+          <div class="bonus-body">
+            <h3>Comunidade Eu Vencedor</h3>
+            <p>Acesso à rede de participantes para sustentar o seu novo padrão ao lado de pessoas no mesmo nível de compromisso.</p>
+          </div>
+          <span class="bonus-pill">Acesso vitalício</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 9. INVESTIMENTO ============== -->
+  <section id="investimento" class="section investimento">
+    <div class="container">
+      <div class="invest-card reveal">
+        <span class="eyebrow" style="justify-content: center;">Investimento</span>
+        <h2>Garanta sua vaga na próxima imersão</h2>
+
+        <div class="price">
+          R$ 2.997
+          <small>ou em até 12x no cartão</small>
+        </div>
+        <p class="price-line"><strong>Vagas limitadas</strong> · Inscrições por seleção · Lote atual em andamento</p>
+
+        <a href="#" class="btn btn-primary">Quero acessar minha versão vencedora</a>
+
+        <p class="invest-final">
+          Entre agora e comece a acessar a versão que já existe dentro de você.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container">
+      <span class="brand">Eu <span style="color: var(--gold-400);">Vencedor</span></span>
+      © Imersão Eu Vencedor · Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    // Scroll suave para links âncora (complementa scroll-behavior: smooth)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const el = document.querySelector(id);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // Fade-in via IntersectionObserver
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
